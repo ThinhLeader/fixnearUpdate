@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/background_dark" android:fitsSystemWindows="true">
+  <!-- NỘI DUNG LỊCH -->
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="20dp">
+    <!-- HEADER -->
+    <com.example.fixnear.core.ui.BrandTextView android:layout_width="match_parent" android:layout_height="42dp" android:gravity="center_vertical" android:text="FixNear" android:textColor="@color/accent_gold" android:textSize="28sp" android:textStyle="bold" android:fontFamily="sans-serif-medium" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Lịch phân công" android:textColor="@color/text_primary_dark" android:textSize="25sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvShopInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Lịch sửa chữa của cửa hàng" android:textColor="@color/text_secondary_dark" android:textSize="13sp" />
+    <!-- BỘ LỌC -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="horizontal">
+      <TextView android:id="@+id/tabCurrent" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:gravity="center" android:background="@drawable/fixnear_role_card" android:text="Lịch hiện tại" android:textColor="@color/accent_gold" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+      <TextView android:id="@+id/tabHistory" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginStart="10dp" android:gravity="center" android:background="@drawable/fixnear_role_card" android:text="Tất cả lịch" android:textColor="@color/text_hint_dark" android:textSize="14sp" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+    <!-- TIÊU ĐỀ DANH SÁCH -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical" android:orientation="horizontal">
+      <TextView android:id="@+id/tvScheduleCount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Danh sách lịch" android:textColor="@color/text_primary_dark" android:textSize="17sp" android:textStyle="bold" />
+      <TextView android:id="@+id/btnRefresh" android:layout_width="wrap_content" android:layout_height="44dp" android:paddingHorizontal="8dp" android:gravity="center" android:text="Làm mới" android:textColor="@color/accent_gold" android:textSize="13sp" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:text="Đang tải lịch sửa chữa..." android:textColor="@color/text_hint_dark" android:textSize="13sp" />
+    <ProgressBar android:id="@+id/progressLoading" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" android:indeterminateTint="#D8975B" android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSchedules" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:paddingBottom="16dp" android:clipToPadding="false" android:overScrollMode="never" tools:listitem="@layout/item_manager_schedule" />
+  </LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="72dp" android:orientation="horizontal" android:background="@drawable/fixnear_manager_bottom_nav" android:paddingStart="7dp" android:paddingEnd="7dp" android:paddingTop="8dp" android:paddingBottom="5dp">
+    <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+      <TextView android:id="@+id/iconHome" android:layout_width="24dp" android:layout_height="24dp" android:text="" android:textColor="@color/text_hint_dark" android:textSize="27sp" android:background="@drawable/fn_ic_home" android:backgroundTint="@color/text_secondary_dark" android:importantForAccessibility="no" />
+      <TextView android:id="@+id/labelHome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Tổng quan" android:textColor="@color/text_secondary_dark" android:textSize="12sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navSchedule" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+      <TextView android:id="@+id/iconSchedule" android:layout_width="24dp" android:layout_height="24dp" android:text="" android:textColor="@color/accent_gold" android:textSize="26sp" android:background="@drawable/ic_profile_calendar" android:backgroundTint="@color/accent_gold" android:importantForAccessibility="no" />
+      <TextView android:id="@+id/labelSchedule" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Lịch hẹn" android:textColor="@color/accent_gold" android:textSize="12sp" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navSearch" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+      <TextView android:id="@+id/iconSearch" android:layout_width="24dp" android:layout_height="24dp" android:text="" android:textColor="@color/text_hint_dark" android:textSize="29sp" android:background="@drawable/fn_ic_search" android:backgroundTint="@color/text_secondary_dark" android:importantForAccessibility="no" />
+      <TextView android:id="@+id/labelSearch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Công việc" android:textColor="@color/text_secondary_dark" android:textSize="12sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navProfile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+      <TextView android:id="@+id/iconProfile" android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/ic_tech_account" android:backgroundTint="@color/text_secondary_dark" android:gravity="center" android:contentDescription="Hồ sơ" android:text="" android:importantForAccessibility="no" />
+      <TextView android:id="@+id/labelProfile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Tài khoản" android:textColor="@color/text_secondary_dark" android:textSize="12sp" />
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>
